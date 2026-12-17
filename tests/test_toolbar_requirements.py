@@ -7,12 +7,13 @@ class ToolbarRequirements(unittest.TestCase):
  def setUpClass(cls):
   cls.icons={i['id']:i for i in json.loads((R/'manifest.json').read_text(encoding='utf-8'))['icons']}
   cls.baseline=json.loads((R/'src/published714_baseline.json').read_text(encoding='utf-8'))['icons']
+  cls.revisions=json.loads((R/'src/published_record_revisions.json').read_text(encoding='utf-8'))['icons']
   cls.requirements=json.loads((R/'toolbar-bindings.json').read_text(encoding='utf-8'))
  def test_published714_immutable(self):
   self.assertEqual(len(self.baseline),714)
   for id,b in self.baseline.items():
    i=self.icons[id]
-   self.assertEqual(hashlib.sha256(json.dumps(i,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),b['record_sha256'],id)
+   self.assertEqual(hashlib.sha256(json.dumps(i,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),self.revisions.get(id,b)['record_sha256'],id)
    for t in ('light','dark'):
     self.assertEqual(hashlib.sha256((R/i['variants'][t]['file']).read_bytes()).hexdigest(),b[t],(id,t))
  def test_all18_groups_and_exact_buttons(self):

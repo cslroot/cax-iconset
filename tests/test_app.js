@@ -296,6 +296,7 @@ async function test(name,fn){await fn();tests.push(name);console.log('PASS '+nam
   assert.equal(downloads.length,before);assert.equal(png.images.length,imageCount);assert.equal(liveURLs.size,0);
   await change('png-size','32');await $('close').click();await $('reset').click();
  });
+ await test('hand-written aliases of traced binding glyphs stay searchable',async()=>{await input('Design Studies');assert.ok(cards().some(c=>c.dataset.id==='cad-design-study'));await input('3DEXPERIENCE Make');assert.ok(cards().some(c=>c.dataset.id==='common-launch-external-service'));await input('design-study');assert.ok(cards().some(c=>c.dataset.id==='cad-design-study'));await $('clear').click();});
  await test('slash shortcut respects input and open dialog',async()=>{document.activeElement=document.body;let e={key:'/',preventDefault(){this.prevented=true;}};document.listeners.keydown[0](e);assert.equal(e.prevented,true);assert.equal(document.activeElement,$('search'));e={key:'/',preventDefault(){this.prevented=true;}};document.listeners.keydown[0](e);assert.equal(e.prevented,undefined);await cards()[0].click();document.activeElement=document.body;e={key:'/',preventDefault(){this.prevented=true;}};document.listeners.keydown[0](e);assert.equal(e.prevented,undefined);await $('close').click();});
  await test('bulk controls inherit theme, describe complete results and reject empty filters',async()=>{
   await $('reset').click();await change('theme','dark');$('bulk-download').focus();await $('bulk-download').click();

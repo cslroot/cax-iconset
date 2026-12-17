@@ -66,5 +66,30 @@ class BindingTests(unittest.TestCase):
             for source in record['sources']:
                 self.assertIn(source, self.catalog['sourceReferences'])
 
+    def test_trace_keeps_hand_written_and_traced_aliases(self):
+        import sys
+        sys.path.insert(0, str(ROOT/'src'))
+        from binding_geometry_additions import ITEMS as GEOMETRY
+        from binding_utility_additions import ITEMS as UTILITIES
+        from binding_route_additions import ITEMS as ROUTES
+        trace = json.loads((ROOT/'src/binding_art_trace.json').read_text(encoding='utf-8'))
+        for raw in GEOMETRY + UTILITIES + ROUTES:
+            id = raw['domain'].lower()+'-'+raw['id']
+            aliases = self.icons[id].get('aliases', [])
+            for alias in raw.get('aliases', []) + trace[id]['aliases']:
+                self.assertIn(alias, aliases, id)
+            self.assertEqual(len(aliases), len(set(aliases)), id)
+        # Each revised published record differs from its baseline only by the
+        # restored aliases: with the old trace-only aliases it hashes as published.
+        revisions = json.loads((ROOT/'src/published_record_revisions.json').read_text(encoding='utf-8'))['icons']
+        published = json.loads((ROOT/'src/published714_baseline.json').read_text(encoding='utf-8'))['icons']
+        for id, revision in revisions.items():
+            record = self.icons[id]
+            self.assertEqual(hashlib.sha256(json.dumps(record, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(), revision['record_sha256'], id)
+            before = dict(record, aliases=trace[id]['aliases'])
+            self.assertEqual(hashlib.sha256(json.dumps(before, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(), published[id]['record_sha256'], id)
+        self.assertIn('Design Studies', self.icons['cad-design-study']['aliases'])
+        self.assertIn('3DEXPERIENCE Make', self.icons['common-launch-external-service']['aliases'])
+
 if __name__ == '__main__':
     unittest.main()

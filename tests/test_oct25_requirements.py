@@ -18,10 +18,11 @@ class October25Requirements(unittest.TestCase):
  def test_all758_preserved(self):
   icons={i['id']:i for i in json.loads((R/'manifest.json').read_text(encoding='utf-8'))['icons']}
   base=json.loads((R/'src/published758_baseline.json').read_text(encoding='utf-8'))['icons']
+  revisions=json.loads((R/'src/published_record_revisions.json').read_text(encoding='utf-8'))['icons']
   self.assertEqual(len(base),758)
   for id,b in base.items():
    item=icons[id]
-   self.assertEqual(hashlib.sha256(json.dumps(item,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),b['record_sha256'],id)
+   self.assertEqual(hashlib.sha256(json.dumps(item,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),revisions.get(id,b)['record_sha256'],id)
    for t in ('light','dark'):self.assertEqual(hashlib.sha256((R/item['variants'][t]['file']).read_bytes()).hexdigest(),b[t],(id,t))
  def test_distinct_substitutes(self):
   icons={i['id']:i for i in json.loads((R/'manifest.json').read_text(encoding='utf-8'))['icons']}

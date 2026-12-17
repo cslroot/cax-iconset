@@ -3,7 +3,11 @@
 import json,collections,re
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
-p=json.loads((R/'command-bindings.json').read_text(encoding='utf-8'));m=json.loads((R/'manifest.json').read_text(encoding='utf-8'));b=json.loads((R/'src/published693_baseline.json').read_text(encoding='utf-8'))['icons'];trace=json.loads((R/'src/binding_art_trace.json').read_text(encoding='utf-8'));new=[i for i in m['icons'] if i['id'] in trace]
+# This script only writes documentation and does not compare against
+# src/published693_baseline.json. The statement that the 693 published
+# records are unchanged is checked by tests/test_bindings.py
+# (test_published_693_records_and_svg_bytes_unchanged).
+p=json.loads((R/'command-bindings.json').read_text(encoding='utf-8'));m=json.loads((R/'manifest.json').read_text(encoding='utf-8'));trace=json.loads((R/'src/binding_art_trace.json').read_text(encoding='utf-8'));new=[i for i in m['icons'] if i['id'] in trace]
 counts=collections.Counter(r['outcome'] for r in p['bindings']);unknown=[r for r in p['bindings'] if r['outcome']=='unresolved']
 lines=['# Conditional GUI binding review','',f'This review covers exactly the 180 uncertain rows in the frozen 1,089-row source audit. It adds {len(new)} independently reviewed original glyphs to the published 693-icon baseline; the catalog now has {m["count"]} semantic entries. All 693 previous records and both SVG variants are unchanged.','',
 '## What these results mean','',

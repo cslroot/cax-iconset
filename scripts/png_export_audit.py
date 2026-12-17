@@ -32,6 +32,9 @@ CUTOUT_RGBA = {"light": (255, 255, 255, 255), "dark": (25, 44, 60, 255)}
 SENTINEL = "#ff00ff"
 SENTINEL_RGBA = (255, 0, 255, 255)
 DIRECT_IDS = ("cad-shell", "cad-sketch-line")
+# The optional diagnostic preview shows only these icons, in both themes.
+PREVIEW_IDS = ("common-new-file", "cad-shell", "cad-sketch-line", "cmm-measure-circle")
+PREVIEW_SIZE = 128
 
 
 def sha256(data):
@@ -134,11 +137,11 @@ def verified_occlusion(entry):
 
 
 def preview(images, target):
-    ids = ("common-new-file", "cad-shell", "cad-sketch-line", "cmm-measure-circle")
+    ids = PREVIEW_IDS
     width, height = 900, 76 + len(ids) * 170
     result = Image.new("RGB", (width, height), "#f5f8f5")
     draw = ImageDraw.Draw(result)
-    draw.text((18, 16), "Actual SVG -> Inkscape PNG | 128 px | light / dark", fill="#253b53")
+    draw.text((18, 16), f"Actual SVG -> Inkscape PNG | {PREVIEW_SIZE} px | light / dark", fill="#253b53")
     draw.text((18, 36), "Checkerboard is diagnostic only; PNG alpha is transparent outside painted geometry.", fill="#253b53")
     for row, icon_id in enumerate(ids):
         y = 76 + row * 170
@@ -306,7 +309,9 @@ def main():
                         report["directRasterChecks"]["cases"] += 1
                         if direct.size != (size, size) or direct.tobytes() != decoded.tobytes():
                             failures["directRasterMismatch"].append(key)
-                    if args.preview and size == 128:
+                    # The audit decodes every PNG, but only the preview's own
+                    # icons need to outlive this iteration.
+                    if args.preview and size == PREVIEW_SIZE and entry["id"] in PREVIEW_IDS:
                         preview_images[(entry["id"], theme)] = decoded.copy()
                 report["resultsBySize"].append(stats)
                 print(f'{theme} {size}px: {len(subset)} PNGs, '

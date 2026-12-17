@@ -23,6 +23,9 @@
    if(typeof name!=='string'||!name||/[\\\x00-\x1f\x7f:]/.test(name)||name.startsWith('/')||name.split('/').some(part=>!part||part==='.'||part==='..'))throw Error('Unsafe ZIP filename');
    if(this.names.has(name))throw Error('Duplicate ZIP filename');
    if(!(bytes instanceof Uint8Array))throw Error('ZIP data must be bytes');
+   // add() takes a snapshot: the CRC and the stored bytes both come from this
+   // copy, so a caller may reuse or change its array as soon as add() returns.
+   bytes=new Uint8Array(bytes);
    const filename=encoder.encode(name),size=bytes.byteLength;
    const localSize=30+filename.length+size,centralSize=46+filename.length;
    if(filename.length>0xffff||this.names.size>=0xffff||size>MAX32||this.offset+localSize+this.directorySize+centralSize+22>MAX32)throw Error('ZIP32 size limit exceeded');

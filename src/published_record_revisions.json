@@ -1,0 +1,30 @@
+{
+  "issue": "https://github.com/cslroot/cax-iconset/issues/8",
+  "reason": "Published binding glyphs regained their hand-written search aliases. Only the aliases field changed: the trace's command-ID aliases are kept and the record's own labels come first. SVG bytes are unchanged and still checked against the published baselines.",
+  "icons": {
+    "cad-annotation-note": {
+      "record_sha256": "eaa43e1e20cb2c3600ba6f70220549bcb5dc377cb1efda3ac699b28fcb58860f"
+    },
+    "cad-author-asset-references": {
+      "record_sha256": "732b62153775082285bf0c96daa20807ddc8c7f4d99a87ca724517a65f7c5b96"
+    },
+    "cad-design-study": {
+      "record_sha256": "29142a6e43e337d997cc316bfeaae19a4daa165844c67f91dfcc973d88771453"
+    },
+    "cad-manufacturability-check": {
+      "record_sha256": "d4cfe30e98157c481722ec4e9dfc454e3ccbefb36a009ffea982d1050a8164d9"
+    },
+    "cad-publish-model-cloud": {
+      "record_sha256": "1bb63593b77a69aabb17d2bf41d4ba363d5b6dc8ee0e802c54b70b4d7cdebdd7"
+    },
+    "cae-simulation-overlay": {
+      "record_sha256": "448f74ca3920e789af674d6c7f42483edd2d677098fd7b5618c45ed179377aab"
+    },
+    "common-launch-external-service": {
+      "record_sha256": "248f1aff66172e17cb1001bdea6c4a481f3dd0647e044ca28210902e95716e5a"
+    },
+    "common-measure-geometry": {
+      "record_sha256": "45ef6976bbdb2152c2246792fe7bcc12e13791f83f5cc80f23ed6d4b3aaf1b86"
+    }
+  }
+}

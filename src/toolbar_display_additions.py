@@ -5,9 +5,32 @@ No vendor artwork is used. Selected face geometry identifies view directions.
 """
 from core import p, r, c, accent, PALE, TEAL, INK
 ITEMS=[]
+PURPOSE_JA = {
+    "display-shaded": "稜線を重ねずに面の陰影で立体を表示します。",
+    "display-shaded-edges": "陰影を付けた面に稜線を重ね、面の境界を確認します。",
+    "display-wireframe": "面を塗りつぶさず、奥側を含む稜線で形状を表示します。",
+    "display-hidden-line": "手前の面に隠れる稜線と見えている稜線を区別します。",
+    "display-depth": "カメラからの距離を色で表し、前後関係を確認します。",
+    "display-normals": "面の法線方向を表示し、面の向きを確認します。",
+    "display-tessellation": "曲面を描画する三角形の分割状態を確認します。",
+    "view-front": "カメラをモデルの正面に向けて前から見ます。",
+    "view-back": "カメラをモデルの背面に向けて後ろから見ます。",
+    "view-top": "モデルを真上から見下ろします。",
+    "view-bottom": "モデルを真下から見上げます。",
+    "view-left": "モデルを左側から見ます。",
+    "view-right": "モデルを右側から見ます。",
+    "navigate-turntable": "上方向を固定し、モデルの中心を軸にカメラを旋回させます。",
+    "navigate-fly": "視線の向きを変えながらカメラを移動し、モデルの内部も見て回れます。",
+    "toggle-navigation-cube": "視点の向きを示す立方体の表示と非表示を切り替えます。",
+    "toggle-axis-triad": "座標軸の向きを示す三軸マーカーを表示または非表示にします。",
+    "effect-matcap": "球の陰影を収めた画像を面の向きに応じて適用し、質感を確認します。",
+    "effect-bloom": "明るい部分の周囲に光のにじみを加えます。",
+    "effect-reflections": "光沢のある面に周囲の映り込みを表示します。"
+}
+
 def add(id,en,ja,desc,body,family):
     ITEMS.append(dict(id=id,domain='CAD',name=en,nameJa=ja,description=desc,
-        descriptionJa=ja+'を選択または切り替えます。',body=body,family=family,role='command',
+        descriptionJa=PURPOSE_JA[id],body=body,family=family,role='command',
         tags=['viewport','toolbar',family,en.lower(),ja],aliases=[en,ja],sources=['cax-toolbar-requirements-2026-10-25']))
 
 # A common model silhouette lets the rendering treatment, not a badge, carry meaning.

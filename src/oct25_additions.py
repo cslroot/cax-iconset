@@ -4,8 +4,53 @@ No product integration is implied. Existing published records are immutable.
 from core import p,r,c,g,accent,PALE,TEAL,INK
 ADDITIONS={}
 REQUIREMENTS=[]
+PURPOSE_JA = {
+    "reset": "設定を初期状態に戻し、変更した値を既定値で置き換えます。",
+    "background-color": "モデルの背後に表示する背景の色を変更します。",
+    "tree-node-expanded": "ツリーの子項目が展開されていることを示します。",
+    "timeline": "アニメーションの時間軸上で再生位置や動作の順序を確認します。",
+    "record": "モデルの動きをアニメーションとして記録します。",
+    "loop": "最後まで再生したら先頭に戻り、繰り返し再生します。",
+    "playback-speed": "アニメーションの進む速さを変更します。",
+    "step-forward": "再生位置を次のステップに進めます。",
+    "step-back": "再生位置を前のステップに戻します。",
+    "rotate-selected-face": "選択した面の向きを回転で変更します。",
+    "silhouette-edges": "すべての位相稜線を描く代わりに、視点に応じて変わるモデルの輪郭を表示します。",
+    "ground-shadow": "床に落ちる影でモデルの接地位置や高さを確認します。",
+    "shadow-maps": "光源からの深度を使い、物体が他の面に落とす影を描画します。",
+    "selection-filter-component": "選択対象を部品単位に限定し、個々の面や稜線の選択を防ぎます。",
+    "selection-filter-face": "選択対象を面だけに限定し、稜線や頂点の選択を防ぎます。",
+    "selection-filter-face-edge": "選択対象を面と稜線に限定し、頂点を除外します。",
+    "face-reblend": "隣接面を編集した後で既存の丸みを作り直します。",
+    "copy-face-feature": "選択した面が構成する形状をフィーチャーとして複製します。",
+    "sketch-fillet": "スケッチの角を円弧でつなぎ、丸みを付けます。",
+    "sketch-chamfer": "スケッチの角を直線で切り落とします。",
+    "sketch-radius-dimension": "スケッチの円や円弧に半径を指定する寸法を付けます。",
+    "sketch-clear": "編集中のスケッチからすべての図形を削除します。",
+    "edit-feature": "既存の形状を作成した操作の条件やパラメーターを変更します。",
+    "attach-reference": "側面を参照先に追加し、形状の位置決めに使います。",
+    "component-list": "組み立てを構成する部品を一覧で確認します。",
+    "open-sheet-metal-sample": "板金加工の形状を確認できる作例を読み込みます。",
+    "surface-lit": "光源と面の向きに基づく標準の陰影で形状を描画します。",
+    "markup-freehand": "注目する箇所に手描きの線で注記を加えます。",
+    "markup-circle": "注目する箇所を円で囲んで示します。",
+    "markup-rectangle": "注目する範囲を長方形で囲んで示します。",
+    "implicit-body": "関数の値で内外と境界を定義する立体を示します。",
+    "sdf-convert": "形状から表面までの符号付き距離場を生成します。",
+    "csg-tree": "立体の和・差・積の組み合わせを階層構造で確認します。",
+    "lattice-gyroid": "周期的な曲面を使ってジャイロイド構造を生成します。",
+    "lattice-rod": "棒状の部材を節点でつないで格子構造を生成します。",
+    "pmi-edit": "製品の寸法や公差などの製造情報を変更します。",
+    "pmi-associate": "寸法や公差などの製造情報を対象の面や稜線に結び付けます。",
+    "quad-remesh": "既存のメッシュを四角形主体の要素に分割し直します。",
+    "export-pptx-report": "解析結果をスライドにまとめてPPTX形式で保存します。",
+    "mesh-settings": "解析用の要素の大きさや分割条件を指定します。",
+    "mesh-refine-region": "指定した領域だけ要素を小さくして解析の解像度を上げます。",
+    "boundary-layer": "壁面近くに層状の要素を作るため、層数や厚さを指定します。"
+}
+
 def add(domain,id,en,ja,meaning,body,section='A',role='command'):
-    item=dict(id=id,name=en,nameJa=ja,description=meaning,descriptionJa=ja+'。'+('現在の代用を専用図柄に置き換えるためのアイコンです。' if section=='A' else '今後の機能向けの専用アイコンです。'),body=body,family=id,role=role,tags=[en.lower(),ja,'oct25-request'],sources=['cax-oct25-additional-request'])
+    item=dict(id=id,name=en,nameJa=ja,description=meaning,descriptionJa=PURPOSE_JA[id],body=body,family=id,role=role,tags=[en.lower(),ja,'oct25-request'],sources=['cax-oct25-additional-request'])
     ADDITIONS.setdefault(domain,[]).append(item)
     REQUIREMENTS.append(dict(id=domain.lower()+'-'+id,section=section,meaning=meaning,nameJa=ja,status='new-art',consumer_ui_integrated=False))
 def box():return p('M4 10 14 5 25 10 V22 L15 28 4 23Z',fill=PALE)+p('M4 10 15 16 25 10 M15 16 V28')
